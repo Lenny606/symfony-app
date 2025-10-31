@@ -1,0 +1,16 @@
+api_platform:
+    title: 'Symfony App Skeleton API'
+    version: '1.0.0'
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Entity'
+    formats:
+        jsonld: [ 'application/ld+json' ]
+        json: [ 'application/json' ]
+        html: [ 'text/html' ]
+    swagger:
+        versions: [3]
+    doctrine:
+        enabled: true
+    patch_formats:
+        json: [ 'application/merge-patch+json' ]

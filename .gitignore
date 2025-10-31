@@ -1,0 +1,31 @@
+# Composer
+/vendor/
+/composer.lock
+
+# Symfony
+/var/
+/.env.local
+/.env.*.local
+/.env.local.php
+/.env.bak
+
+# IDE
+/.idea/
+/.vscode/
+
+# Node
+/node_modules/
+/.pnp
+.pnp.js
+/build/
+/public/build/
+
+# Coverage & logs
+/coverage/
+/phpunit.result.cache
+
+# Docker
+/.docker-cache/
+
+# JWT keys
+/config/jwt/*.pem

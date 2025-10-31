@@ -1,0 +1,4 @@
+vite:
+    base: '/build/'
+    default_build_dir: '%kernel.project_dir%/public/build'
+    default_dist_dir: '%kernel.project_dir%/public/build'

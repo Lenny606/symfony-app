@@ -1,0 +1,38 @@
+#!/usr/bin/env php
+<?php
+
+use App\Kernel;
+use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\ErrorHandler\Debug;
+use Symfony\Component\HttpFoundation\Request;
+
+if (!is_dir(dirname(__DIR__).'/var')) {
+    mkdir(dirname(__DIR__).'/var', 0775, true);
+}
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+if (!class_exists(Kernel::class)) {
+    echo "Dependencies are not installed. Run composer install.\n";
+    exit(1);
+}
+
+$env = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? 'dev';
+$debug = (bool) ($_SERVER['APP_DEBUG'] ?? $_ENV['APP_DEBUG'] ?? ('prod' !== $env));
+
+if ($debug) {
+    umask(0000);
+    Debug::enable();
+}
+
+if (!isset($_SERVER['APP_RUNTIME_OPTIONS'])) {
+    $_SERVER['APP_RUNTIME_OPTIONS'] = [
+        'project_dir' => dirname(__DIR__),
+    ];
+}
+
+$_SERVER['APP_RUNTIME_OPTIONS']['dotenv_path'] = dirname(__DIR__).'/.env';
+
+$kernel = new Kernel($env, $debug);
+
+return require_once dirname(__DIR__).'/vendor/autoload_runtime.php';

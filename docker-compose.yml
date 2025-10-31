@@ -1,0 +1,81 @@
+version: "3.9"
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: symfony-php
+    volumes:
+      - ./:/var/www/html:cached
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      APP_DEBUG: ${APP_DEBUG:-1}
+    depends_on:
+      - db
+      - redis
+    networks:
+      - symfony
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: symfony-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html:cached
+    depends_on:
+      - php
+    networks:
+      - symfony
+
+  db:
+    image: postgres:16
+    container_name: symfony-db
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: symfony
+      POSTGRES_PASSWORD: symfony
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - symfony
+
+  redis:
+    image: redis:7-alpine
+    container_name: symfony-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - symfony
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: symfony-mailhog
+    ports:
+      - "8025:8025"
+    networks:
+      - symfony
+
+  node:
+    image: node:20-alpine
+    container_name: symfony-node
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host"
+    volumes:
+      - ./:/app
+    ports:
+      - "5173:5173"
+    networks:
+      - symfony
+
+volumes:
+  db-data:
+
+networks:
+  symfony:
+    driver: bridge

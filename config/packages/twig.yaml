@@ -1,0 +1,8 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    file_name_pattern: '*.twig'
+
+when@dev:
+    twig:
+        debug: true
+        strict_variables: true
